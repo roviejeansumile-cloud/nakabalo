@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nakabalo Restaurant & Guesthouse</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --primary:#2c5f2e; --accent:#d4a843; --dark:#1a1a1a; --light-bg:#faf8f3; --text-mute:#6b6b6b; }
+    * { box-sizing:border-box; scroll-behavior:smooth; }
+    body { font-family:'Lato',sans-serif; background:var(--light-bg); color:var(--dark); overflow-x:hidden; }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background:rgba(26,26,26,0.97);
+      backdrop-filter:blur(10px);
+      -webkit-backdrop-filter:blur(10px);
+      padding:.75rem 1rem;
+      position:sticky;
+      top:0;
+      z-index:1030;
+      box-shadow:0 2px 20px rgba(0,0,0,.45);
+    }
+    .navbar-brand { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--accent) !important; line-height:1.2; }
+    .navbar-brand span { display:block; font-size:.65rem; font-family:'Lato',sans-serif; font-weight:300; color:#ccc; letter-spacing:2px; text-transform:uppercase; }
+
+    /* Hamburger button */
+    .navbar-toggler {
+      border:1.5px solid var(--accent);
+      padding:.35rem .6rem;
+      border-radius:4px;
+      background:transparent;
+      transition:background .2s;
+    }
+    .navbar-toggler:hover { background:rgba(212,168,67,.15); }
+    .navbar-toggler:focus { box-shadow:0 0 0 3px rgba(212,168,67,.3); outline:none; }
+    .navbar-toggler-icon {
+      background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23d4a843' stroke-width='2.5' stroke-linecap='round' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      width:1.3em;
+      height:1.3em;
+    }
+
+    /* Mobile nav dropdown */
+    .navbar-collapse {
+      background:rgba(20,20,20,.98);
+      border-radius:0 0 8px 8px;
+      margin-top:.5rem;
+    }
+    @media (min-width:992px) {
+      .navbar-collapse {
+        background:transparent;
+        border-radius:0;
+        margin-top:0;
+      }
+    }
+    .navbar-nav { padding:.25rem 0; }
+    @media (min-width:992px) { .navbar-nav { padding:0; } }
+
+    .nav-link {
+      color:#ddd !important;
+      font-size:.82rem;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      font-weight:400;
+      padding:.7rem 1.2rem !important;
+      transition:color .2s, background .2s;
+      border-radius:4px;
+    }
+    .nav-link:hover, .nav-link.active { color:var(--accent) !important; }
+
+    /* Mobile: gold left border on active */
+    @media (max-width:991px) {
+      .nav-link { border-left:2px solid transparent; border-radius:0; }
+      .nav-link:hover, .nav-link.active { border-left-color:var(--accent); background:rgba(212,168,67,.08); }
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height:100vh;
+      background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.6) 100%), url('img/5.jpg') center/cover no-repeat;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; padding:2rem 1rem;
+    }
+    .hero-content { color:#fff; max-width:700px; }
+    .hero-label { font-size:.7rem; letter-spacing:4px; text-transform:uppercase; color:var(--accent); margin-bottom:.8rem; }
+    .hero-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,8vw,4rem); font-weight:700; line-height:1.15; margin-bottom:.6rem; }
+    .hero-sub { font-size:clamp(.85rem,2.5vw,1rem); color:#ddd; letter-spacing:1px; margin-bottom:2rem; }
+    .btn-gold { background:var(--accent); color:#1a1a1a; border:none; padding:.75rem 2rem; font-weight:700; letter-spacing:1px; border-radius:2px; font-size:.85rem; text-transform:uppercase; transition:background .25s,transform .2s; text-decoration:none; display:inline-block; }
+    .btn-gold:hover { background:#e6bc5a; transform:translateY(-2px); color:#1a1a1a; }
+    .btn-outline-gold { border:1.5px solid var(--accent); color:var(--accent); background:transparent; padding:.72rem 1.8rem; font-weight:700; letter-spacing:1px; border-radius:2px; font-size:.85rem; text-transform:uppercase; transition:all .25s; text-decoration:none; display:inline-block; }
+    .btn-outline-gold:hover { background:var(--accent); color:#1a1a1a; }
+
+    section { padding:5rem 0; }
+    .section-label { font-size:.7rem; letter-spacing:4px; text-transform:uppercase; color:var(--accent); margin-bottom:.4rem; }
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,5vw,2.5rem); font-weight:700; margin-bottom:.5rem; color:var(--dark); }
+    .section-divider { width:50px; height:2px; background:var(--accent); margin:.8rem 0 1.5rem; }
+
+    /* ── SERVICES ── */
+    #services { background:#fff; }
+    .service-card { border:none; border-radius:4px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.08); transition:transform .3s,box-shadow .3s; height:100%; }
+    .service-card:hover { transform:translateY(-6px); box-shadow:0 12px 36px rgba(0,0,0,.14); }
+    .service-icon { width:64px; height:64px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:2rem auto 1.2rem; font-size:1.6rem; color:var(--accent); }
+    .service-card .card-body { padding:0 1.5rem 2rem; text-align:center; }
+    .service-card .card-title { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; margin-bottom:.6rem; }
+    .service-card .card-text { font-size:.9rem; color:var(--text-mute); line-height:1.7; }
+
+    /* ── GALLERY ── */
+    #gallery { background:var(--light-bg); }
+    .gallery-grid { display:grid; gap:.6rem; grid-template-columns:repeat(2,1fr); }
+    @media(min-width:768px){ .gallery-grid { grid-template-columns:repeat(3,1fr); } }
+    @media(min-width:992px){ .gallery-grid { grid-template-columns:repeat(4,1fr); } }
+    .gallery-item { overflow:hidden; border-radius:4px; aspect-ratio:1; position:relative; cursor:pointer; }
+    .gallery-item.tall { aspect-ratio:1/2; grid-row:span 2; }
+    .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .gallery-item:hover img { transform:scale(1.08); }
+    .gallery-overlay { position:absolute; inset:0; background:rgba(0,0,0,0); transition:background .3s; display:flex; align-items:center; justify-content:center; }
+    .gallery-item:hover .gallery-overlay { background:rgba(0,0,0,.38); }
+    .gallery-overlay i { color:#fff; font-size:2rem; opacity:0; transition:opacity .3s; }
+    .gallery-item:hover .gallery-overlay i { opacity:1; }
+
+    /* ── LIGHTBOX ── */
+    #lightboxModal .modal-dialog { max-width:92vw; }
+    #lightboxModal .modal-content { background:#111; border:1.5px solid var(--accent); border-radius:6px; }
+    #lightboxModal .modal-header { background:#1a1a1a; border-bottom:1px solid rgba(212,168,67,.25); padding:.75rem 1.25rem; }
+    #lightboxModal .modal-title { font-family:'Playfair Display',serif; color:var(--accent); font-size:1rem; }
+    #lightboxModal .btn-close { filter:invert(1) brightness(.65); }
+    #lightboxModal .modal-body { padding:1rem; min-height:180px; display:flex; align-items:center; justify-content:center; background:#0d0d0d; }
+    #lightboxModal .modal-body img { max-height:72vh; max-width:100%; object-fit:contain; border-radius:3px; display:block; }
+    #lightboxModal .modal-footer { background:#1a1a1a; border-top:1px solid rgba(212,168,67,.25); padding:.65rem 1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.5rem; }
+    .lb-caption { color:#bbb; font-size:.82rem; letter-spacing:.5px; }
+    .lb-counter { color:var(--accent); font-size:.78rem; font-weight:700; }
+    .lb-nav { display:flex; gap:.5rem; }
+    .lb-btn { background:var(--primary); border:none; color:var(--accent); width:36px; height:36px; border-radius:50%; font-size:1rem; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s,color .2s; }
+    .lb-btn:hover { background:var(--accent); color:#1a1a1a; }
+
+    /* ── ABOUT ── */
+    #about { background:#fff; }
+    .about-img { border-radius:4px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,.12); }
+    .about-img img { width:100%; height:380px; object-fit:cover; display:block; }
+    .about-badge { background:var(--primary); color:var(--accent); border-radius:4px; display:inline-flex; align-items:center; gap:.5rem; padding:.45rem 1rem; font-size:.8rem; font-weight:700; letter-spacing:1px; margin-bottom:1.2rem; }
+    .about-text { font-size:.95rem; color:var(--text-mute); line-height:1.85; }
+    .stat-box { text-align:center; padding:1.5rem 1rem; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:700; color:var(--primary); line-height:1; }
+    .stat-label { font-size:.78rem; color:var(--text-mute); letter-spacing:1.5px; text-transform:uppercase; margin-top:.3rem; }
+
+    /* ── LOCATION ── */
+    #location { background:var(--dark); color:#fff; }
+    #location .section-title { color:#fff; }
+    #location .section-divider { background:var(--accent); }
+    .map-frame { border-radius:4px; overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,.5); width:100%; height:340px; border:2px solid var(--accent); }
+    .map-frame iframe { width:100%; height:100%; border:none; display:block; }
+    .contact-item { display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.4rem; }
+    .contact-icon { width:44px; height:44px; min-width:44px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:1.1rem; }
+    .contact-label { font-size:.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:.2rem; }
+    .contact-value { font-size:.95rem; color:#ddd; }
+
+    footer { background:#111; color:#888; text-align:center; padding:2rem 1rem; font-size:.8rem; }
+    footer strong { color:var(--accent); }
+
+    /* ── SCROLL TO TOP ── */
+    #scrollTop { position:fixed; bottom:1.5rem; right:1.5rem; width:44px; height:44px; background:var(--accent); color:#1a1a1a; border:none; border-radius:50%; font-size:1.1rem; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s; z-index:999; }
+    #scrollTop.visible { opacity:1; pointer-events:all; }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity:0; transform:translateY(28px); transition:opacity .6s ease,transform .6s ease; }
+    .fade-up.visible { opacity:1; transform:none; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#home">🌿 Nakabalo<span>Restaurant &amp; Guesthouse · Siquijor</span></a>
+
+    <!-- Hamburger toggle — Bootstrap handles show/hide via data-bs-* attrs -->
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMenu"
+            aria-controls="navMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-lg-1 mt-2 mt-lg-0 pb-2 pb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#home"><i class="bi bi-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services"><i class="bi bi-grid me-1"></i>Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery"><i class="bi bi-images me-1"></i>Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle me-1"></i>About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#location"><i class="bi bi-geo-alt me-1"></i>Location</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="home">
+  <div class="hero-content">
+    <p class="hero-label">Welcome to Siquijor's Hidden Gem</p>
+    <h1 class="hero-title">Nakabalo Restaurant &amp; Guesthouse</h1>
+    <p class="hero-sub"><i class="bi bi-geo-alt-fill me-1"></i>Candavoc, San Juan, Siquijor</p>
+    <div class="d-flex flex-wrap gap-3 justify-content-center">
+      <a href="#services" class="btn-gold">Our Services</a>
+      <a href="#location" class="btn-outline-gold">Find Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-title">Our Services</h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="text-muted" style="max-width:520px;margin:auto;font-size:.92rem;">Experience the warmth of Siquijor hospitality — from fresh local cuisine to comfortable island accommodations.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-3 fade-up">
+        <div class="service-card card">
+          <div class="service-icon"><i class="bi bi-egg-fried"></i></div>
+          <div class="card-body"><h5 class="card-title">Restaurant</h5><p class="card-text">Savor authentic Visayan flavors with fresh seafood, local delicacies, and home-cooked island meals.</p></div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 fade-up">
+        <div class="service-card card">
+          <div class="service-icon"><i class="bi bi-house-heart"></i></div>
+          <div class="card-body"><h5 class="card-title">Guesthouse</h5><p class="card-text">Cozy, clean rooms in a peaceful island setting — perfect for solo travelers, couples, and families.</p></div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 fade-up">
+        <div class="service-card card">
+          <div class="service-icon"><i class="bi bi-water"></i></div>
+          <div class="card-body"><h5 class="card-title">Island Tours</h5><p class="card-text">Discover Siquijor's magical spots — waterfalls, heritage churches, mystical balete trees, and white sand beaches.</p></div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 fade-up">
+        <div class="service-card card">
+          <div class="service-icon"><i class="bi bi-cup-hot"></i></div>
+          <div class="card-body"><h5 class="card-title">Events &amp; Functions</h5><p class="card-text">Host your special occasions with us — birthdays, reunions, and intimate celebrations in a tropical paradise.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Our Space</p>
+      <h2 class="section-title">Gallery</h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="text-muted" style="font-size:.88rem;">Tap any photo to view it in full.</p>
+    </div>
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item tall" onclick="openLightbox(0)">
+        <img src="img/pic1.jpg" alt="Restaurant Interior" loading="lazy" />
+        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(1)">
+        <img src="img/9.jpg" alt="Fresh Seafood" loading="lazy" />
+        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(2)">
+        <img src="img/6.jpg" alt="Cozy Room" loading="lazy" />
+        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(3)">
+        <img src="img/7.png" alt="Beach View" loading="lazy" />
+        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(4)">
+        <img src="img/3.jpg" alt="Local Cuisine" loading="lazy" />
+        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(5)">
+        <img src="img/5.jpg" alt="Guesthouse" loading="lazy" />
+        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(6)">
+        <img src="img/pic2.jfif" alt="Island Scenery" loading="lazy" />
+        <div class="gallery-overlay"><i class="bi bi-zoom-in"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal fade" id="lightboxModal" tabindex="-1" aria-label="Photo viewer" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="lbTitle"></h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="modal-footer">
+        <span class="lb-caption" id="lbCaption"></span>
+        <span class="lb-counter" id="lbCounter"></span>
+        <div class="lb-nav">
+          <button class="lb-btn" id="lbPrev" title="Previous"><i class="bi bi-chevron-left"></i></button>
+          <button class="lb-btn" id="lbNext" title="Next"><i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-5 fade-up">
+        <div class="about-img"><img src="img/4.jfif" alt="Nakabalo Restaurant" /></div>
+      </div>
+      <div class="col-12 col-lg-7 fade-up">
+        <div class="about-badge"><i class="bi bi-patch-check-fill"></i>Est. in Siquijor</div>
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">About Nakabalo</h2>
+        <div class="section-divider"></div>
+        <p class="about-text">Nestled in the quiet barangay of <strong>Candavoc, San Juan, Siquijor</strong>, Nakabalo Restaurant &amp; Guesthouse is a family-run haven that blends warm Filipino hospitality with the mystical charm of the island of fire.</p>
+        <p class="about-text">We take pride in serving honest, home-cooked Visayan meals made from locally sourced ingredients — fresh from the sea and the farms of Siquijor. Whether you're here for a meal or an overnight stay, every guest is treated like family.</p>
+        <div class="row mt-4 g-2 text-center">
+          <div class="col-4"><div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Local Ingredients</div></div></div>
+          <div class="col-4"><div class="stat-box"><div class="stat-num">★ 5</div><div class="stat-label">Guest Rated</div></div></div>
+          <div class="col-4"><div class="stat-box"><div class="stat-num">24/7</div><div class="stat-label">Hospitality</div></div></div>
+        </div>
+        <a href="#services" class="btn-gold mt-4">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LOCATION ══════════ -->
+<section id="location">
+  <div class="container">
+    <div class="text-center mb-5 fade-up">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Our Location</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-5 align-items-start">
+      <div class="col-12 col-lg-6 fade-up">
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31476.87!2d123.5800!3d9.2167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33abf5e8e7d72c23%3A0x5dbcf1c14a9b3dcf!2sSan%20Juan%2C%20Siquijor!5e0!3m2!1sen!2sph!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6 fade-up">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+          <div><div class="contact-label">Address</div><div class="contact-value">Candavoc, San Juan, Siquijor<br>6226 Siquijor Province, Philippines</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-clock-fill"></i></div>
+          <div><div class="contact-label">Operating Hours</div><div class="contact-value">Daily · 7:00 AM – 10:00 PM</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div><div class="contact-label">Contact</div><div class="contact-value">+63 (0) 900 000 0000</div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="bi bi-facebook"></i></div>
+          <div><div class="contact-label">Social Media</div><div class="contact-value">Nakabalo Restaurant &amp; Guesthouse</div></div>
+        </div>
+        <a href="https://maps.google.com/?q=San+Juan+Siquijor" target="_blank" class="btn-gold mt-2"><i class="bi bi-map me-2"></i>Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="mb-1"><strong>Nakabalo Restaurant &amp; Guesthouse</strong></p>
+  <p class="mb-0">Candavoc, San Juan, Siquijor · © 2026 · All Rights Reserved</p>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <i class="bi bi-chevron-up"></i>
+</button>
+
+<!-- Bootstrap JS bundle (includes Popper) — MUST load before custom script -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── LIGHTBOX ──
+     photos[] must match the gallery onclick indexes 0-6
+     src values correspond to the actual gallery-item img srcs */
+  const photos = [
+    { src:'img/pic1.jpg',  caption:'Restaurant Interior' },
+    { src:'img/9.jpg',     caption:'Fresh Seafood'       },
+    { src:'img/6.jpg',     caption:'Cozy Room'           },
+    { src:'img/7.png',     caption:'Beach View'          },
+    { src:'img/3.jpg',     caption:'Local Cuisine'       },
+    { src:'img/5.jpg',     caption:'Guesthouse'          },
+    { src:'img/pic2.jfif', caption:'Island Scenery'      },
+  ];
+
+  let curIdx = 0;
+  const lbModal = new bootstrap.Modal(document.getElementById('lightboxModal'));
+
+  function updateLightbox() {
+    const p = photos[curIdx];
+    document.getElementById('lbImg').src     = p.src;
+    document.getElementById('lbImg').alt     = p.caption;
+    document.getElementById('lbTitle').textContent   = p.caption;
+    document.getElementById('lbCaption').textContent = p.caption;
+    document.getElementById('lbCounter').textContent = (curIdx + 1) + ' / ' + photos.length;
+  }
+
+  function openLightbox(idx) {
+    curIdx = idx;
+    updateLightbox();
+    lbModal.show();
+  }
+
+  document.getElementById('lbPrev').addEventListener('click', () => {
+    curIdx = (curIdx - 1 + photos.length) % photos.length;
+    updateLightbox();
+  });
+  document.getElementById('lbNext').addEventListener('click', () => {
+    curIdx = (curIdx + 1) % photos.length;
+    updateLightbox();
+  });
+
+  /* Keyboard navigation */
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightboxModal').classList.contains('show')) return;
+    if (e.key === 'ArrowRight') { curIdx = (curIdx + 1) % photos.length; updateLightbox(); }
+    if (e.key === 'ArrowLeft')  { curIdx = (curIdx - 1 + photos.length) % photos.length; updateLightbox(); }
+    if (e.key === 'Escape') lbModal.hide();
+  });
+
+  /* Touch/swipe support */
+  let touchStartX = 0;
+  const lbEl = document.getElementById('lightboxModal');
+  lbEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive:true });
+  lbEl.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      curIdx = diff > 0
+        ? (curIdx + 1) % photos.length
+        : (curIdx - 1 + photos.length) % photos.length;
+      updateLightbox();
+    }
+  });
+
+  /* ── SCROLL TO TOP ── */
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => scrollBtn.classList.toggle('visible', window.scrollY > 300));
+
+  /* ── FADE-UP ANIMATION ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+  /* ── NAV: close mobile menu on link click ── */
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const collapseEl = document.getElementById('navMenu');
+      const bsCollapse = bootstrap.Collapse.getInstance(collapseEl);
+      if (bsCollapse) bsCollapse.hide();
+    });
+  });
+
+  /* ── NAV: active link highlight on scroll ── */
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    document.querySelectorAll('.nav-link').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>
